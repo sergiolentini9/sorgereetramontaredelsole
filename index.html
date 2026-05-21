@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alba e Tramonto in Italia</title>
+    <!-- Lucide Icons per icone pulite e moderne -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        :root {
+            --bg-gradient: linear-gradient(135deg, #1f4068, #162447, #0f172a);
+            --card-bg: rgba(255, 255, 255, 0.96);
+            --text-dark: #1e293b;
+            --primary: #f59e0b;
+            --accent-sunrise: #f43f5e;
+            --accent-sunset: #ec4899;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            background: var(--bg-gradient);
+            color: var(--text-dark);
+            min-height: 100vh;
+            margin: 0;
+            padding: 30px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .container {
+            max-width: 750px;
+            width: 100%;
+        }
+
+        header {
+            text-align: center;
+            color: white;
+            margin-bottom: 35px;
+        }
+
+        header h1 {
+            margin: 0 0 8px 0;
+            font-size: 2.6rem;
+            letter-spacing: -0.5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        header p {
+            margin: 0;
+            opacity: 0.8;
+            font-size: 1.1rem;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+            margin-bottom: 25px;
+        }
+
+        .search-group {
+            position: relative;
+            margin-bottom: 20px;
+        }
+
+        label {
+            font-weight: 700;
+            display: block;
+            margin-bottom: 10px;
+            color: #334155;
+            font-size: 1.05rem;
+        }
+
+        .input-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .input-wrapper i {
+            position: absolute;
+            left: 15px;
+            color: #94a3b8;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 14px 14px 14px 45px;
+            border: 2px solid #cbd5e1;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            box-sizing: border-box;
+            transition: all 0.3s ease;
+        }
+
+        input[type="text"]:focus {
+            border-color: var(--primary);
+            outline: none;
+            box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.15);
+        }
+
+        /* Lista suggerimenti della ricerca */
+        .suggestions {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            max-height: 200px;
+            overflow-y: auto;
+            z-index: 10;
+            margin-top: 5px;
+            display: none;
+        }
+
+        .suggestions div {
+            padding: 12px 15px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .suggestions div:hover {
+            background: #f8fafc;
+            color: var(--primary);
+        }
+
+        .date-picker {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #cbd5e1;
+            border-radius: 12px;
+            font-size: 1rem;
+            box-sizing: border-box;
+            margin-bottom: 20px;
+        }
+
+        .results-box {
+            background: linear-gradient(135deg, #fef3c7, #fffbeb);
+            border: 2px solid #fde68a;
+            border-radius: 16px;
+            padding: 25px;
+            text-align: center;
+            margin-top: 15px;
+        }
+
+        .results-box h2 {
+            margin: 0 0 5px 0;
+            color: #78350f;
+            font-size: 1.6rem;
+        }
+
+        .coords-sub {
+            font-size: 0.9rem;
+            color: #b45309;
+            margin-bottom: 20px;
+        }
+
+        .time-row {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+        }
+
+        .time-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            flex: 1;
+        }
+
+        .time-card i {
+            margin-bottom: 8px;
+        }
+
+        .time-label {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #475569;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .time-value {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: #1e293b;
+            margin-top: 4px;
+        }
+
+        /* SEZIONI EDUCATIVE */
+        .info-title {
+            color: #f8fafc;
+            font-size: 1.4rem;
+            margin: 35px 0 15px 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            padding-bottom: 8px;
+        }
+
+        .info-card {
+            background: rgba(255, 255, 255, 0.07);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 25px;
+            color: #cbd5e1;
+            line-height: 1.7;
+        }
+
+        .info-card p {
+            margin: 0 0 15px 0;
+        }
+        .info-card p:last-child {
+            margin: 0;
+        }
+
+        .info-card strong {
+            color: #fedea7;
+        }
+
+        .geo-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 15px;
+        }
+
+        @media (max-width: 600px) {
+            .geo-grid { grid-template-columns: 1fr; }
+        }
+
+        .geo-aspect {
+            background: rgba(0,0,0,0.2);
+            padding: 15px;
+            border-radius: 12px;
+            border-left: 4px solid var(--primary);
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1><i data-lucide="sun" style="color: var(--primary);"></i> Luce d'Italia</h1>
+        <p>Orari di alba e tramonto precisissimi per ogni città</p>
+    </header>
+
+    <div class="card">
+        <!-- RICERCA LOCALITÀ -->
+        <div class="search-group">
+            <label for="city-search">Scrivi il nome della località italiana:</label>
+            <div class="input-wrapper">
+                <i data-lucide="search"></i>
+                <input type="text" id="city-search" placeholder="Es: Roma, Milano, Firenze, Otranto..." autocomplete="off" oninput="showSuggestions(this.value)">
+            </div>
+            <div id="suggestions-box" class="suggestions"></div>
+        </div>
+
+        <!-- SELEZIONE DATA -->
+        <label for="date-select">Seleziona la data di riferimento:</label>
+        <input type="date" id="date-select" class="date-picker" onchange="updateCalculations()">
+
+        <!-- PANNELLO DEI RISULTATI -->
+        <div class="results-box">
+            <h2 id="res-city-name">Roma</h2>
+            <div class="coords-sub" id="res-coords">Lat: 41.8919° • Lng: 12.5113°</div>
+            
+            <div class="time-row">
+                <div class="time-card">
+                    <i data-lucide="sunrise" style="color: #f43f5e;" size="36"></i>
+                    <span class="time-label">Alba</span>
+                    <div class="time-value" id="res-sunrise">--:--</div>
+                </div>
+                <div class="time-card">
+                    <i data-lucide="sunset" style="color: #ea580c;" size="36"></i>
+                    <span class="time-label">Tramonto</span>
+                    <div class="time-value" id="res-sunset">--:--</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SPIEGAZIONI GEOGRAFICHE -->
+    <div class="info-title">
+        <i data-lucide="globe"></i> Perché gli orari cambiano in Italia?
+    </div>
+    <div class="info-card">
+        <p>L'Italia ha una forma stretta e allungata che si estende significativamente sia in longitudine che in latitudine. Questo crea differenze di orario notevoli tra le varie regioni.</p>
+        
+        <div class="geo-grid">
+            <div class="geo-aspect">
+                <strong>Spostamento Est - Ovest (Longitudine):</strong>
+                La Terra ruota su se stessa da ovest verso est. Questo significa che il sole "sorge prima" nelle regioni orientali d'Italia (come la Puglia) e "arriva più tardi" in quelle occidentali (come il Piemonte). Poiché la Terra ruota di 1 grado ogni 4 minuti, tra il punto più a est (Otranto) e quello più a ovest (Bardonecchia) c'è una differenza fissa di circa <strong>40 minuti</strong> sia sull'alba che sul tramonto, tutto l'anno.
+            </div>
+            <div class="geo-aspect">
+                <strong>Spostamento Nord - Sud (Latitudine):</strong>
+                L'effetto del Nord e del Sud dipende esclusivamente dalle stagioni a causa dell'inclinazione dell'asse terrestre. 
+                In <strong>estate</strong> le giornate sono più lunghe a Nord (il sole sorge prima e tramonta dopo a Milano rispetto a Palermo). In <strong>inverno</strong> accade l'esatto contrario: il sole scalda il Sud per più tempo, quindi a Palermo la giornata dura di più che al Nord.
+            </div>
+        </div>
+    </div>
+
+    <!-- APPROFONDIMENTO SUI MILLENNI -->
+    <div class="info-title">
+        <i data-lucide="hourglass"></i> Cosa succede nel corso dei millenni?
+    </div>
+    <div class="info-card">
+        <p>Gli orari di alba e tramonto non sono scolpiti nella pietra per sempre. Se potessimo viaggiare nel tempo di <strong>molti millenni nel passato o nel futuro</strong>, scopriremmo che gli orari in Italia erano e saranno diversi da quelli odierni a causa di precisi fattori astronomici:</p>
+        
+        <p>1. <strong>La Precessione degli Equinozi:</strong> L'asse terrestre compie una rotazione simile a quella di una trottola ogni 25.800 anni. Questo movimento fa sì che il punto dell'orbita in cui ci troviamo durante i solstizi e gli equinozi cambi lentamente. Di conseguenza, le date di inizio delle stagioni si spostano nel calendario, modificando i giorni esatti in cui sperimentiamo i giorni più lunghi o più corti dell'anno.</p>
+        
+        <p>2. <strong>Variazione dell'inclinazione dell'asse:</strong> Attualmente l'asse terrestre è inclinato di circa 23.44°, ma questa inclinazione oscilla lentamente tra 22.1° e 24.5° nell'arco di 41.000 anni. Quando l'inclinazione era massima (circa 9.000 anni fa), i contrasti stagionali erano molto più violenti: in Italia, le giornate estive a Nord duravano ancora più a lungo di oggi, e quelle invernali erano sensibilmente più corte e buie.</p>
+        
+        <p>3. <strong>Il rallentamento della Terra:</strong> A causa delle maree provocate dalla Luna, la rotazione della Terra rallenta impercettibilmente (il giorno si allunga di circa 1.7 millisecondi ogni secolo). Su scala di centinaia di migliaia di anni, questo fattore accumula un ritardo che sposta la sincronizzazione degli orologi meccanici con il Sole vero e proprio.</p>
+    </div>
+</div>
+
+<script>
+    // Database interno precisissimo delle località italiane (Capoluoghi e punti strategici)
+    const cittaItaliane = {
+        "Agrigento": {lat: 37.3106, lng: 13.5765}, "Alessandria": {lat: 44.9129, lng: 8.6154}, "Ancona": {lat: 43.6169, lng: 13.5165}, "Aosta": {lat: 45.7370, lng: 7.3201}, "Arezzo": {lat: 43.4631, lng: 11.8780}, "Ascoli Piceno": {lat: 42.8532, lng: 13.5768}, "Asti": {lat: 44.9005, lng: 8.2066}, "Avellino": {lat: 40.9142, lng: 14.7903}, "Bari": {lat: 41.1171, lng: 16.8719}, "Barletta": {lat: 41.3187, lng: 16.2796}, "Belluno": {lat: 46.1425, lng: 12.2163}, "Benevento": {lat: 41.1309, lng: 14.7779}, "Bergamo": {lat: 45.6960, lng: 9.6675}, "Biella": {lat: 45.5630, lng: 8.0579}, "Bologna": {lat: 44.4949, lng: 11.3426}, "Bolzano": {lat: 46.4981, lng: 11.3548}, "Brescia": {lat: 45.5416, lng: 10.2118}, "Brindisi": {lat: 40.6321, lng: 17.9361}, "Cagliari": {lat: 39.2238, lng: 9.1217}, "Caltanissetta": {lat: 37.4901, lng: 14.0621}, "Campobasso": {lat: 41.5604, lng: 14.6595}, "Caserta": {lat: 41.0821, lng: 14.3312}, "Catania": {lat: 37.5025, lng: 15.0873}, "Catanzaro": {lat: 38.9054, lng: 16.5948}, "Chieti": {lat: 42.3510, lng: 14.1675}, "Como": {lat: 45.8081, lng: 9.0852}, "Cosenza": {lat: 39.2983, lng: 16.2537}, "Cremona": {lat: 45.1333, lng: 10.0234}, "Crotone": {lat: 39.0807, lng: 17.1276}, "Cuneo": {lat: 44.3844, lng: 7.5427}, "Enna": {lat: 37.5670, lng: 14.2763}, "Fermo": {lat: 43.1608, lng: 13.7184}, "Ferrara": {lat: 44.8381, lng: 11.6198}, "Firenze": {lat: 43.7696, lng: 11.2558}, "Foggia": {lat: 41.4604, lng: 15.5446}, "Forlì": {lat: 44.2227, lng: 12.0409}, "Frosinone": {lat: 41.6398, lng: 13.3411}, "Genova": {lat: 44.4056, lng: 8.9463}, "Gorizia": {lat: 45.9402, lng: 13.6215}, "Grosseto": {lat: 42.7663, lng: 11.1093}, "Imperia": {lat: 43.8860, lng: 8.0420}, "Isernia": {lat: 41.5959, lng: 14.2343}, "L'Aquila": {lat: 42.3498, lng: 13.3995}, "La Spezia": {lat: 44.1105, lng: 9.8434}, "Latina": {lat: 41.4676, lng: 12.9036}, "Lecce": {lat: 40.3515, lng: 18.1750}, "Lecco": {lat: 45.8559, lng: 9.3977}, "Livorno": {lat: 43.5485, lng: 10.3106}, "Lodi": {lat: 45.3139, lng: 9.5032}, "Lucca": {lat: 43.8429, lng: 10.5027}, "Macerata": {lat: 43.3002, lng: 13.4531}, "Mantova": {lat: 45.1564, lng: 10.7911}, "Massa": {lat: 44.0354, lng: 10.1413}, "Matera": {lat: 40.6664, lng: 16.6043}, "Messina": {lat: 38.1938, lng: 15.5540}, "Milano": {lat: 45.4642, lng: 9.1900}, "Modena": {lat: 44.6471, lng: 10.9252}, "Monza": {lat: 45.5845, lng: 9.2744}, "Napoli": {lat: 40.8518, lng: 14.2681}, "Novara": {lat: 45.4468, lng: 8.6212}, "Nuoro": {lat: 40.3193, lng: 9.3274}, "Oristano": {lat: 39.9056, lng: 8.5916}, "Padova": {lat: 45.4064, lng: 11.8768}, "Palermo": {lat: 38.1157, lng: 13.3615}, "Parma": {lat: 44.8015, lng: 10.3279}, "Pavia": {lat: 45.1850, lng: 9.1555}, "Perugia": {lat: 43.1107, lng: 12.3908}, "Pesaro": {lat: 43.9100, lng: 12.9133}, "Pescara": {lat: 42.4618, lng: 14.2142}, "Piacenza": {lat: 45.0526, lng: 9.6930}, "Pisa": {lat: 43.7085, lng: 10.4036}, "Pistoia": {lat: 43.9334, lng: 10.9171}, "Pordenone": {lat: 45.9568, lng: 12.6605}, "Potenza": {lat: 40.6405, lng: 15.8048}, "Prato": {lat: 43.8777, lng: 11.1022}, "Ragusa": {lat: 36.9282, lng: 14.7172}, "Ravenna": {lat: 44.4184, lng: 12.2035}, "Reggio Calabria": {lat: 38.1144, lng: 15.6500}, "Reggio Emilia": {lat: 44.6983, lng: 10.6313}, "Rieti": {lat: 42.4049, lng: 12.8624}, "Rimini": {lat: 44.0576, lng: 12.5653}, "Roma": {lat: 41.8919, lng: 12.5113}, "Rovigo": {lat: 45.0711, lng: 11.7907}, "Salerno": {lat: 40.6780, lng: 14.7657}, "San Giorgio del Sannio": {lat: 41.0700, lng: 14.8500}, "Sassari": {lat: 40.7259, lng: 8.5557}, "Savona": {lat: 44.3079, lng: 8.4811}, "Siena": {lat: 43.3182, lng: 11.3306}, "Siracusa": {lat: 37.0755, lng: 15.2866}, "Sondrio": {lat: 46.1690, lng: 9.8692}, "Taranto": {lat: 40.4677, lng: 17.2431}, "Teramo": {lat: 42.6589, lng: 13.7044}, "Terni": {lat: 42.5641, lng: 12.6415}, "Torino": {lat: 45.0703, lng: 7.6869}, "Trapani": {lat: 38.0160, lng: 12.5152}, "Trento": {lat: 46.0679, lng: 11.1211}, "Treviso": {lat: 45.6661, lng: 12.2450}, "Trieste": {lat: 45.6495, lng: 13.7768}, "Udine": {lat: 46.0619, lng: 13.2422}, "Varese": {lat: 45.8170, lng: 8.8262}, "Venezia": {lat: 45.4408, lng: 12.3155}, "Verbania": {lat: 45.9221, lng: 8.5516}, "Vercelli": {lat: 45.3241, lng: 8.4184}, "Verona": {lat: 45.4384, lng: 10.9916}, "Vibo Valentia": {lat: 38.6749, lng: 16.1010}, "Vicenza": {lat: 45.5474, lng: 11.5457}, "Viterbo": {lat: 42.4173, lng: 12.1047}
+    };
+
+    let currentLat = 41.8919;
+    let currentLng = 12.5113;
+
+    // Avvio e impostazioni iniziali
+    lucide.createIcons();
+    document.getElementById('date-select').valueAsDate = new Date();
+
+    function showSuggestions(val) {
+        const box = document.getElementById('suggestions-box');
+        if (!val) { box.style.display = 'none'; return; }
+        
+        const res = Object.keys(cittaItaliane).filter(c => c.toLowerCase().startsWith(val.toLowerCase()));
+        
+        if(res.length > 0) {
+            box.innerHTML = res.map(c => `<div onclick="selectCity('${c}')">${c}</div>`).join('');
+            box.style.display = 'block';
+        } else {
+            box.style.display = 'none';
+        }
+    }
+
+    function selectCity(nome) {
+        document.getElementById('city-search').value = nome;
+        document.getElementById('suggestions-box').style.display = 'none';
+        
+        currentLat = cittaItaliane[nome].lat;
+        currentLng = cittaItaliane[nome].lng;
+        
+        document.getElementById('res-city-name').innerText = nome;
+        document.getElementById('res-coords').innerText = `Lat: ${currentLat.toFixed(4)}° • Lng: ${currentLng.toFixed(4)}°`;
+        
+        updateCalculations();
+    }
+
+    function updateCalculations() {
+        const dateString = document.getElementById('date-select').value;
+        if (!dateString) return;
+        const date = new Date(dateString);
+
+        // Algoritmo astronomico NOAA semplificato
+        const numDays = Math.floor((date - new Date(date.getFullYear(), 0, 0)) / 86400000);
+        const gamma = (2 * Math.PI / 365) * (numDays - 1);
+        
+        const eqTime = 229.18 * (0.000075 + 0.001868 * Math.cos(gamma) - 0.032077 * Math.sin(gamma) - 0.014615 * Math.cos(2 * gamma) - 0.040849 * Math.sin(2 * gamma));
+        const decl = 0.006918 - 0.399912 * Math.cos(gamma) + 0.070257 * Math.sin(gamma) - 0.006758 * Math.cos(2 * gamma) + 0.000907 * Math.sin(2 * gamma) - 0.002697 * Math.cos(3 * gamma) + 0.00148 * Math.sin(3 * gamma);
+
+        const tzOffset = -date.getTimezoneOffset() / 60; 
+        const zenitRad = 90.833 * Math.PI / 180; // Correzione per rifrazione atmosferica
+        const latRad = currentLat * Math.PI / 180;
+
+        const cosH = (Math.cos(zenitRad) / (Math.cos(latRad) * Math.cos(decl))) - (Math.tan(latRad) * Math.tan(decl));
+        
+        if (cosH > 1 || cosH < -1) {
+            document.getElementById('res-sunrise').innerText = "--:--";
+            document.getElementById('res-sunset').innerText = "--:--";
+            return;
+        }
+
+        const H = Math.acos(cosH) * 180 / Math.PI;
+        const sunriseUTC = 720 - 4 * (currentLng + H) - eqTime;
+        const sunsetUTC = 720 - 4 * (currentLng - H) - eqTime;
+
+        const sunriseLocal = (sunriseUTC / 60) + tzOffset;
+        const sunsetLocal = (sunsetUTC / 60) + tzOffset;
+
+        document.getElementById('res-sunrise').innerText = formatTime(sunriseLocal);
+        document.getElementById('res-sunset').innerText = formatTime(sunsetLocal);
+    }
+
+    function formatTime(decimalHours) {
+        let hours = Math.floor(decimalHours);
+        let minutes = Math.round((decimalHours - hours) * 60);
+        if (minutes === 60) { minutes = 0; hours += 1; }
+        if (hours >= 24) hours -= 24;
+        return `${String(hours).padStart(2, '0')}:${String(minutes).padStart(2, '0')}`;
+    }
+
+    // Chiude i suggerimenti se l'utente clicca fuori dalla casella di ricerca
+    document.addEventListener('click', function(e){
+        if(e.target.id !== 'city-search') {
+            document.getElementById('suggestions-box').style.display = 'none';
+        }
+    });
+
+    // Avvia il primo calcolo su Roma all'apertura della pagina
+    updateCalculations();
+</script>
+</body>
+</html>
